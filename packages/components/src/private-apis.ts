@@ -15,6 +15,7 @@ import { DateCalendar, DateRangeCalendar, TZDate } from './calendar';
 import {
 	ValidatedNumberControl,
 	ValidatedTextControl,
+	ValidatedTextareaControl,
 	ValidatedToggleControl,
 } from './validated-form-controls';
 
@@ -34,5 +35,6 @@ lock( privateApis, {
 	TZDate,
 	ValidatedNumberControl,
 	ValidatedTextControl,
+	ValidatedTextareaControl,
 	ValidatedToggleControl,
 } );

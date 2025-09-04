@@ -56,6 +56,8 @@ type DataType = {
 	id: number;
 	text: string;
 	textWithElements: string;
+	textarea: string;
+	textareaWithElements: string;
 	integer: number;
 	integerWithElements: number;
 	boolean: boolean;
@@ -79,6 +81,8 @@ const data: DataType[] = [
 		id: 1,
 		text: 'Text',
 		textWithElements: 'Item 1',
+		textarea: 'Textarea',
+		textareaWithElements: 'Item 1',
 		integer: 1,
 		integerWithElements: 1,
 		boolean: true,
@@ -111,6 +115,23 @@ const fields: Field< DataType >[] = [
 		type: 'text',
 		label: 'Text (with elements)',
 		description: 'Help for text with elements.',
+		elements: [
+			{ value: 'item1', label: 'Item 1' },
+			{ value: 'item2', label: 'Item 2' },
+			{ value: 'item3', label: 'Item 3' },
+		],
+	},
+	{
+		id: 'textarea',
+		type: 'textarea',
+		label: 'Textarea',
+		description: 'Help for textarea.',
+	},
+	{
+		id: 'textareaWithElements',
+		type: 'textarea',
+		label: 'Textarea (with elements)',
+		description: 'Help for textarea with elements.',
 		elements: [
 			{ value: 'item1', label: 'Item 1' },
 			{ value: 'item2', label: 'Item 2' },
@@ -440,6 +461,23 @@ export const Text = ( {
 	);
 
 	return <FieldTypeStory fields={ textFields } type={ type } Edit={ Edit } />;
+};
+
+export const Textarea = ( {
+	type,
+	Edit,
+}: {
+	type: PanelTypes;
+	Edit: ControlTypes;
+} ) => {
+	const textareaFields = useMemo(
+		() => fields.filter( ( field ) => field.type === 'textarea' ),
+		[]
+	);
+
+	return (
+		<FieldTypeStory fields={ textareaFields } type={ type } Edit={ Edit } />
+	);
 };
 
 export const Integer = ( {
