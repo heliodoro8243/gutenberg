@@ -147,7 +147,7 @@ export default function NavigationSubmenuEdit( {
 
 	// Force click-only behavior in contentOnly mode to prevent hover dropdowns
 	const openSubmenusOnClick =
-		blockEditingMode === 'contentOnly' ? true : contextOpenSubmenusOnClick;
+		blockEditingMode !== 'default' ? true : contextOpenSubmenusOnClick;
 
 	const {
 		__unstableMarkNextChangeAsNotPersistent,
