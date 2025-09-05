@@ -23,6 +23,7 @@ import text from './text';
 import toggleGroup from './toggle-group';
 import boolean from './boolean';
 import array from './array';
+import color from './color';
 
 interface FormControls {
 	[ key: string ]: ComponentType< DataFormControlProps< any > >;
@@ -32,6 +33,7 @@ const FORM_CONTROLS: FormControls = {
 	array,
 	boolean,
 	checkbox,
+	color,
 	datetime,
 	date,
 	email,
