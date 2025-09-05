@@ -47,6 +47,7 @@ import {
 	getNavigationChildBlockProps,
 } from '../navigation/edit/utils';
 import { useToolsPanelDropdownMenuProps } from '../utils/hooks';
+import { ViewPageSidebarButton } from '../navigation-link/shared-view-page-button';
 
 const ALLOWED_BLOCKS = [
 	'core/navigation-link',
@@ -408,6 +409,7 @@ export default function NavigationSubmenuEdit( {
 					} }
 					dropdownMenuProps={ dropdownMenuProps }
 				>
+					<ViewPageSidebarButton attributes={ attributes } />
 					<ToolsPanelItem
 						label={ __( 'Text' ) }
 						isShownByDefault
